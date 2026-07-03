@@ -1,10 +1,7 @@
-# 📄 Pre-Lab 02 — CSV Line Parser in Java
+# 📄— CSV Line Parser in Java
 
 **Student:** Nasim Bidel  
-**Student ID:** 41176562  
-**Course:** Object-Oriented Programming (Java)  
-**Lab:** Pre-Lab 02 — Week 3  
-**Professor:** Paulo [Labs W1–7] / Howard [Lectures]  
+**Course:** Object-Oriented Programming (Java)   
 **Language:** Java  
 
 ---
@@ -12,8 +9,6 @@
 ## 📌 Project Overview
 
 A Java program that parses a **CSV (Comma-Separated Values)** formatted string and prints each field cleanly — stripping commas, quotes, and surrounding whitespace.
-
-This pre-lab builds the foundation for **Lab 2**, where CSV parsing is applied to real object creation.
 
 ---
 
@@ -162,9 +157,9 @@ This CSV parser is the **foundation for Lab 2**, where the parsed fields will be
 
 **Nasim Bidel**  
 Computer Science Student — Algonquin College  
-📧 [your-email@example.com]  
-🔗 [Your LinkedIn Profile URL]  
-🐙 [Your GitHub Profile URL]  
+📧 nassimbidel.29@outlook.com
+🔗 https://www.linkedin.com/mynetwork/grow/
+
 
 ---
 
