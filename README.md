@@ -1,6 +1,6 @@
 # OOP-Concepts
 
-A structured collection of object-oriented programming concepts in Python,
+A structured collection of object-oriented programming concepts in Java,
 each in its own folder with runnable examples and a short explanation.
 Built to demonstrate a solid grasp of OOP, one concept at a time.
 
@@ -27,5 +27,5 @@ example programs.
 ## Running any example
 ```bash
 cd 01-Classes-and-Objects
-python3 book.py
+book.java
 ```
