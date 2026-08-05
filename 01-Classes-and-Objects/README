@@ -1,0 +1,17 @@
+# 01 — Classes & Objects
+
+A **class** is a blueprint; an **object** is an instance built from it.
+The constructor sets up each object's state; methods act on that state.
+
+## Examples
+- **`BookDemo.java`** — a `Book` that tracks reading progress. Shows instance
+  fields, methods, and `toString()`.
+- **`BankAccountDemo.java`** — a `BankAccount` with deposits and withdrawals.
+  Shows a **static field** (`bankName`) shared across all instances vs.
+  instance fields unique to each object.
+
+## Compile & run
+```bash
+javac BookDemo.java && java BookDemo
+javac BankAccountDemo.java && java BankAccountDemo
+```
