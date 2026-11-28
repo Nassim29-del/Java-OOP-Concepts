@@ -1,81 +1,116 @@
 /**
- * Represents a temperature stored in degrees Celsius.
- * <p>
- * The temperature can be retrieved in both Celsius and Fahrenheit.
- * The setter validates that the temperature cannot be below
- * absolute zero (-273.15°C).
+ * Encapsulation, example 2: a bank account that protects its balance.
+ *
+ * <p>The balance is {@code private}, so code outside the class can't set it
+ * to any value it likes. Every change goes through {@link #deposit(double)}
+ * or {@link #withdraw(double)}, which enforce the rules. There is a getter
+ * but <strong>no setter</strong>, so the balance is effectively read-only.</p>
+ *
+ * @see BankAccountDemo
  */
-class Temperature {
+class BankAccount {
 
-    /** The temperature in degrees Celsius. */
-    private double celsius;
+    /** The name of the person who owns this account. */
+    private String owner;
+
+    /** The current balance in dollars. Private, so it can't be changed from outside. */
+    private double balance;
 
     /**
-     * Constructs a Temperature object with the specified Celsius value.
+     * Creates an account for the given owner with a starting balance.
      *
-     * @param celsius the initial temperature in degrees Celsius
+     * @param owner   the name of the account owner
+     * @param balance the opening balance in dollars
      */
-    public Temperature(double celsius) {
-        this.celsius = celsius;
+    public BankAccount(String owner, double balance) {
+        this.owner = owner;
+        this.balance = balance;
     }
 
     /**
-     * Returns the temperature in degrees Celsius.
+     * Returns the name of the account owner.
      *
-     * @return the temperature in degrees Celsius
+     * @return the owner's name
      */
-    public double getCelsius() {
-        return celsius;
+    public String getOwner() {
+        return owner;
     }
 
     /**
-     * Sets the temperature in degrees Celsius.
+     * Returns the current balance.
      *
-     * @param celsius the new temperature in degrees Celsius
-     * @throws IllegalArgumentException if the temperature is below
-     *                                  absolute zero (-273.15°C)
+     * <p>This is read-only access: there is no matching setter, so the
+     * balance can only change through {@link #deposit(double)} and
+     * {@link #withdraw(double)}.</p>
+     *
+     * @return the current balance in dollars
      */
-    public void setCelsius(double celsius) {
-        if (celsius < -273.15) {
-            throw new IllegalArgumentException("Below absolute zero is impossible.");
+    public double getBalance() {
+        return balance;
+    }
+
+    /**
+     * Adds money to the account.
+     *
+     * @param amount the amount to add, in dollars; must be greater than zero
+     * @throws IllegalArgumentException if {@code amount} is zero or negative
+     */
+    public void deposit(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Deposit must be positive.");
         }
-        this.celsius = celsius;
+        balance += amount;
     }
 
     /**
-     * Returns the temperature converted to degrees Fahrenheit.
+     * Takes money out of the account.
      *
-     * @return the temperature in degrees Fahrenheit
+     * @param amount the amount to withdraw, in dollars; must not be more
+     *               than the current balance
+     * @throws IllegalArgumentException if {@code amount} is greater than
+     *                                  the current balance
      */
-    public double getFahrenheit() {
-        return celsius * 9 / 5 + 32;
+    public void withdraw(double amount) {
+        if (amount > balance) {
+            throw new IllegalArgumentException("Insufficient funds.");
+        }
+        balance -= amount;
     }
 }
 
 /**
- * Demonstrates the Temperature class.
- * <p>
- * Creates a Temperature object, displays temperatures in Celsius
- * and Fahrenheit, updates the temperature, and demonstrates
- * exception handling when an invalid temperature is provided.
+ * Runs the {@link BankAccount} example.
+ *
+ * <p>It opens an account, makes a deposit and a withdrawal, prints the
+ * balance, and then shows a withdrawal that is rejected because there
+ * isn't enough money.</p>
+ *
+ * <p>Compile and run:</p>
+ * <pre>
+ * javac BankAccountDemo.java
+ * java BankAccountDemo
+ * </pre>
  */
-public class TemperatureDemo {
+public class BankAccountDemo {
+
+    /** Not meant to be instantiated: this class only holds {@link #main(String[])}. */
+    private BankAccountDemo() {
+    }
 
     /**
-     * The main entry point of the program.
+     * Entry point of the demo.
      *
      * @param args command-line arguments (not used)
      */
     public static void main(String[] args) {
-        Temperature tp = new Temperature(25);
-
-        System.out.printf("%.1fC = %.1fF%n", tp.getCelsius(), tp.getFahrenheit());
-
-        tp.setCelsius(100);
-        System.out.printf("%.1fC = %.1fF%n", tp.getCelsius(), tp.getFahrenheit());
+        BankAccount account = new BankAccount("Bob", 100);
+        account.deposit(50);
+        account.withdraw(30);
+        System.out.printf("%s's balance: $%.1f%n",
+                account.getOwner(), account.getBalance());
 
         try {
-            tp.setCelsius(-300); // rejected by the setter
+            account.withdraw(1000);
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
